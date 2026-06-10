@@ -1,0 +1,22 @@
+model:
+  pretrained_path: outputs/pretrain/checkpoints/best.pt
+
+finetune:
+  batch_size: 32
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  warmup_steps: 500
+  max_epochs: 50
+  patience: 10
+  frozen_encoder: false
+
+data:
+  dataset: iscx-vpn
+  data_dir: data/iscx-vpn/
+  split_mode: per_flow  # per_flow or per_packet
+  train_ratio: 0.8
+  num_workers: 4
+  max_flow_len: 20
+
+output:
+  dir: outputs/finetune/
